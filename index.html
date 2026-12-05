@@ -492,28 +492,86 @@ footer .online{color:var(--orange)}
   </div>
 </section>
 
-<!-- ================= DARK BAND ================= -->
+<!-- ================= ALLES IN ÉÉN APP ================= -->
 <section style="padding-top:0">
+  <style>
+    .dark{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+    .dark .chip.appchip{cursor:pointer;font-family:'DM Sans',sans-serif}
+    .dark .chip.appchip:hover{border-color:var(--orange);color:#fff}
+    .dark .chip.appchip.sel{background:var(--orange);border-color:var(--orange);color:#fff}
+    .appcap{min-height:92px;margin-top:22px;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+    .appcap b{display:block;font-family:'Sora',sans-serif;color:#fff;font-size:16px;margin-bottom:4px}
+    .appcap span{font-size:14.5px;color:#C9D2DF}
+    .appshot{width:100%;justify-self:center}
+    .appscreen{position:relative;aspect-ratio:1400/880;border-radius:22px;overflow:hidden;border:10px solid #0d0f14;background:#0d0f14;box-shadow:0 30px 70px -35px rgba(0,0,0,.8)}
+    .appscreen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
+    .appscreen img.on{opacity:1}
+    .appnote{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9AA3B5;text-align:center;margin-top:12px}
+    @media (max-width:1000px){.dark{grid-template-columns:1fr}}
+    @media (prefers-reduced-motion:reduce){.appscreen img{transition:none}}
+  </style>
   <div class="wrap">
     <div class="dark">
       <div>
-        <p class="eyebrow">Alles in één hand</p>
+        <p class="eyebrow">Alles in één app</p>
         <h2>Bedien je hele huis vanaf touchscreen of telefoon.</h2>
-        <p>Verlichting, klimaat, screens, scènes en realtime energieverbruik — overzichtelijk in één app, of op het touchscreen aan de muur. Strakke panelen die opgaan in je interieur.</p>
-        <div class="chips">
-          <span class="chip">Verlichting</span><span class="chip">Klimaat</span><span class="chip">Screens</span><span class="chip">Scènes</span><span class="chip">Energie</span><span class="chip">Camera's</span><span class="chip">Audio</span><span class="chip">Toegang</span>
+        <p>Verlichting, klimaat, zwembad, muziek en realtime energieverbruik — overzichtelijk in één app, of op het touchscreen aan de muur. Tik op een onderdeel en zie hoe het eruitziet in onze demowoning.</p>
+        <div class="chips" id="app-chips">
+          <button type="button" class="chip appchip sel" data-i="0">Verlichting</button>
+          <button type="button" class="chip appchip" data-i="1">Airco</button>
+          <button type="button" class="chip appchip" data-i="2">Warmtepomp</button>
+          <button type="button" class="chip appchip" data-i="3">Zwembad</button>
+          <button type="button" class="chip appchip" data-i="4">Muziek</button>
+          <button type="button" class="chip appchip" data-i="5">Energie</button>
+          <button type="button" class="chip appchip" data-i="6">Maandpiek</button>
         </div>
+        <div class="appcap" id="app-cap" aria-live="polite"><b></b><span></span></div>
         <a href="comfortclick.html" style="display:flex;gap:14px;align-items:center;margin-top:24px;border-top:1px solid rgba(255,255,255,.12);padding-top:20px;text-decoration:none;color:inherit">
           <img src="https://static.wixstatic.com/media/2e9bab_4db78a042d3b44588948244a88de764f~mv2.jpg" alt="ComfortClick bOS server" style="width:88px;border-radius:10px;background:#fff;padding:4px">
           <p style="font-size:14px;color:#C9D2DF;margin:0"><b style="color:#fff;font-family:'Sora',sans-serif">ComfortClick bOS</b> — de slimme motor achter je KNX-installatie: visueel, functioneel én geïntegreerd, in één app.<br><span class="mono" style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange)">Alle info &amp; handleidingen →</span></p>
         </a>
       </div>
-      <div style="max-width:400px;justify-self:center">
-        <img src="https://ecatalog.vecolux.be/web/image/product.template/154465/image_1920?unique=1" alt="Zennio Z100 touchscreen, 10 inch KNX-bediening" style="width:100%;border-radius:18px;background:#fff;padding:14px;box-shadow:0 30px 70px -35px rgba(0,0,0,.7)">
-        <p class="mono" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9AA3B5;text-align:center;margin-top:12px">Zennio Z100 · 10,1" capacitief touchpaneel</p>
+      <div class="appshot">
+        <div class="appscreen" id="app-screen">
+          <img class="on" src="img/app/verlichting.jpg" alt="ComfortClick-scherm met verlichting en scènes" loading="lazy">
+          <img src="img/app/airco.jpg" alt="ComfortClick-scherm met airco per kamer" loading="lazy">
+          <img src="img/app/warmtepomp.jpg" alt="ComfortClick-scherm met warmtepomp en vloerverwarming" loading="lazy">
+          <img src="img/app/zwembad.jpg" alt="ComfortClick-scherm met zwembadsturing" loading="lazy">
+          <img src="img/app/muziek.jpg" alt="ComfortClick-scherm met muziek per zone" loading="lazy">
+          <img src="img/app/energie.jpg" alt="ComfortClick-scherm met live energieverbruik" loading="lazy">
+          <img src="img/app/maandpiek.jpg" alt="ComfortClick-scherm met maandpiek en piekbeperking" loading="lazy">
+        </div>
+        <p class="mono appnote">Echte schermen uit onze demowoning · ComfortClick</p>
       </div>
     </div>
   </div>
+  <script>
+  (function(){
+    const INFO=[
+      ['Verlichting &amp; scènes','Eén tik voor Evening, Cosy of ALLES uit. Ledstrips, lampen en stopcontacten per kamer, met dimmers waar het kan.'],
+      ['Airco per kamer','Aan/uit, temperatuur, modus en ventilator van elke airco — en de filterstatus in één oogopslag.'],
+      ['Warmtepomp &amp; vloerverwarming','Warm water en vloerverwarming: instelwaarden, temperaturen en status van je warmtepomp, ook vanop afstand.'],
+      ['Zwembad','Temperatuur, filtering, jetpomp, verlichting en schema\'s van zwembad en buffertank — vanaf je telefoon.'],
+      ['Muziek per zone','Volume, mute, vorige, volgende en pauze voor elke zone: keuken, tuin en meer.'],
+      ['Energie in realtime','Live verbruik en teruglevering, met grafieken per dag. Zo zie je wat je huis écht verbruikt.'],
+      ['Maandpiek onder controle','Het capaciteitstarief in beeld: kwartiervermogen, maandpiek en kost. De warmtepomp pauzeert automatisch boven je ingestelde grens.']
+    ];
+    const chips=[...document.querySelectorAll('#app-chips .appchip')];
+    const imgs=[...document.querySelectorAll('#app-screen img')];
+    const cap=document.getElementById('app-cap');
+    let cur=0,timer=null;
+    function show(n){
+      imgs[cur].classList.remove('on');chips[cur].classList.remove('sel');
+      cur=n;
+      imgs[cur].classList.add('on');chips[cur].classList.add('sel');
+      cap.querySelector('b').innerHTML=INFO[cur][0];
+      cap.querySelector('span').innerHTML=INFO[cur][1];
+    }
+    function start(){clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(()=>show((cur+1)%imgs.length),7000);}}
+    chips.forEach((c,n)=>c.addEventListener('click',()=>{show(n);clearInterval(timer);}));
+    show(0);start();
+  })();
+  </script>
 </section>
 
 <!-- ================= WERKWIJZE ================= -->
