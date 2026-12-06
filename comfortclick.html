@@ -56,6 +56,16 @@ section{padding:70px 0}
 .why p{font-size:14px;color:var(--muted)}
 @media (max-width:760px){.why-grid{grid-template-columns:1fr}}
 
+.cmp{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.cmp-head,.cmp-row{display:grid;grid-template-columns:.8fr 1.2fr 1.2fr}
+.cmp-head div{padding:16px 20px;font-family:'Sora',sans-serif;font-weight:700;background:var(--ink);color:#fff}
+.cmp-head div:last-child{background:var(--orange)}
+.cmp-row div{padding:16px 20px;font-size:15px;color:var(--muted);border-top:1px solid var(--line)}
+.cmp-row .cmp-k{font-family:'Sora',sans-serif;font-weight:700;color:var(--ink);background:var(--bg)}
+.cmp-pick{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.cmp-pick div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;font-size:15px;color:var(--muted)}
+.cmp-pick b{display:block;font-family:'Sora',sans-serif;color:var(--ink);margin-bottom:6px;font-size:16px}
+@media (max-width:760px){.cmp-head{display:none}.cmp-row{display:block;border-top:1px solid var(--line)}.cmp-row div{border-top:none;padding:10px 18px}.cmp-row .cmp-k{padding-top:16px}.cmp-row div[data-l]::before{content:attr(data-l)": ";font-weight:700;color:var(--ink)}.cmp-pick{grid-template-columns:1fr}}
 /* rondleiding */
 .manuals{background:var(--card);border-top:1px solid var(--line)}
 #rondleiding .wrap{max-width:1360px}
@@ -138,15 +148,17 @@ footer a:hover{color:#fff}
     <div class="sec-head">
       <p class="eyebrow">Eerlijk vergeleken</p>
       <h2>ComfortClick of Home Assistant?</h2>
-      <p>Home Assistant is een sterk, gratis platform en wordt zelfs door de KNX Association gesteund. Voor wie graag zelf bouwt en bijwerkt, is het een prima keuze. Wij kiezen voor ComfortClick omdat onze klanten een woning willen die gewoon werkt, met één aanspreekpunt.</p>
+      <p>Beide verbinden met KNX en geven je één app voor je hele woning. Home Assistant is een sterk, gratis platform dat ook door de KNX Association gesteund wordt. Hieronder zie je wat elk van beide vraagt en biedt, zodat je zelf kiest.</p>
     </div>
-    <div class="why-grid">
-      <div class="why"><h3>Gratis software, niet gratis resultaat</h3><p>Het programma is gratis, maar iemand moet je KNX-adressen koppelen, de schermen opbouwen en alles testen. Bij ons zit dat werk erin: je krijgt een afgewerkte interface, geen bouwpakket.</p></div>
-      <div class="why"><h3>Eén aanspreekpunt</h3><p>Loopt er iets mis, dan bel of mail je BeTechSmart. Geen forums, geen zoeken wie verantwoordelijk is voor welke update of koppeling.</p></div>
-      <div class="why"><h3>Rechtstreeks aan je KNX-bus</h3><p>De ComfortClick Jigsaw heeft een KNX-aansluiting ingebouwd, dus geen apart IP-interface nodig. Ontworpen voor gebouwen, met scènes, schema's, regelaars, logging en meldingen.</p></div>
-      <div class="why"><h3>Rustig en voorspelbaar</h3><p>Een bewuste, geteste versie in plaats van een platform dat vaak verandert. Updates plannen we met je af, zodat je interface blijft zoals je hem kent.</p></div>
-      <div class="why"><h3>Opgebouwd rond jouw woning</h3><p>Jouw kamers, jouw functies en jouw huisstijl, zoals je in de rondleiding ziet. Geen standaard dashboard waar je zelf in moet knutselen.</p></div>
-      <div class="why"><h3>KNX blijft de baas</h3><p>Of je nu ComfortClick gebruikt of niet: licht, rolluiken en verwarming werken altijd verder via KNX. De app is het gemak erbovenop, niet het enige dat je huis draaiende houdt.</p></div>
+    <div class="cmp">
+      <div class="cmp-head"><div></div><div>Home Assistant</div><div>ComfortClick bOS</div></div>
+      <div class="cmp-row"><div class="cmp-k">Wat is het</div><div data-l="Home Assistant">Gratis, open-source smart-home-platform met een enorme community en duizenden koppelingen.</div><div data-l="ComfortClick">Professioneel platform voor gebouwautomatisering, gebouwd rond KNX en andere gebouwsystemen.</div></div><div class="cmp-row"><div class="cmp-k">Kost van de software</div><div data-l="Home Assistant">Gratis.</div><div data-l="ComfortClick">Eenmalige licentie, inbegrepen in de server. Geen abonnement voor de software zelf.</div></div><div class="cmp-row"><div class="cmp-k">Wat heb je nodig</div><div data-l="Home Assistant">Een computer om het op te laten draaien (bijvoorbeeld een kleine pc of kastje) én een KNX IP-interface of IP-router in de verdeelkast (ongeveer 150 tot 250 euro extra).</div><div data-l="ComfortClick">Eén server (Jigsaw) voor in de verdeelkast, met KNX-aansluiting ingebouwd. Je kunt ook de licentie op eigen hardware gebruiken.</div></div><div class="cmp-row"><div class="cmp-k">Opzetten</div><div data-l="Home Assistant">Je koppelt de KNX-adressen aan Home Assistant en bouwt zelf je schermen op. Dat vraagt tijd en kennis.</div><div data-l="ComfortClick">Wij importeren je KNX-structuur en bouwen de schermen volledig voor je op, op maat van je woning.</div></div><div class="cmp-row"><div class="cmp-k">Op afstand bedienen</div><div data-l="Home Assistant">Optioneel abonnement via Home Assistant Cloud (6,50 dollar per maand of 65 dollar per jaar), of zelf een beveiligde verbinding opbouwen, wat kennis vraagt.</div><div data-l="ComfortClick">Inbegrepen in onze prijs. Veilig verbinden zonder poorten open te zetten op je router, zonder extra abonnement.</div></div><div class="cmp-row"><div class="cmp-k">Zonder internet</div><div data-l="Home Assistant">Alles blijft lokaal werken. Internet is alleen nodig voor optionele diensten.</div><div data-l="ComfortClick">Werkt volledig offline. Internet is alleen nodig voor bediening op afstand.</div></div><div class="cmp-row"><div class="cmp-k">Gebruiksgemak</div><div data-l="Home Assistant">Jij zoekt zelf uit wat er nieuw is, leest de release-notes en test zelf of alles na een update nog werkt.</div><div data-l="ComfortClick">Wij volgen wat er verandert, testen eerst bij ons en laten je weten wat zinvol is voor jouw woning. Jij gebruikt gewoon de app.</div></div>
+<div class="cmp-row"><div class="cmp-k">Nieuwe functies of aanpassingen</div><div data-l="Home Assistant">Je zoekt en probeert zelf uit. Veel mogelijkheden, maar het kost tijd.</div><div data-l="ComfortClick">Zeg wat je wilt aanpassen of toevoegen. Wij zoeken de beste oplossing, bouwen en testen het voor je.</div></div>
+<div class="cmp-row"><div class="cmp-k">Updates</div><div data-l="Home Assistant">Elke maand een nieuwe versie. Je beslist zelf wanneer je bijwerkt; nieuwe functies zijn snel beschikbaar. Soms moet je na een update iets aanpassen, vooral bij koppelingen met externe diensten. Voor een automatische back-up voor elke update is gezorgd.</div><div data-l="ComfortClick">Wij plannen updates met jou af en testen ze eerst, zodat je interface blijft werken zoals je gewend bent.</div></div><div class="cmp-row"><div class="cmp-k">Veiligheid</div><div data-l="Home Assistant">Zelf beheerd: jij of je installateur zorgt voor updates en een veilige toegang van buitenaf.</div><div data-l="ComfortClick">Wij beheren de toegang en updates. Op afstand meekijken kan alleen als jij dat zelf toestaat.</div></div><div class="cmp-row"><div class="cmp-k">Als er iets stuk gaat</div><div data-l="Home Assistant">KNX blijft werken. Voor de app herstel je een back-up op nieuwe hardware, als je er een hebt.</div><div data-l="ComfortClick">KNX blijft werken. Wij herstellen of vervangen de server en zetten je project terug. Eén telefoontje of mail.</div></div><div class="cmp-row"><div class="cmp-k">Wie lost het op</div><div data-l="Home Assistant">Zelf uitzoeken, de community of een installateur die ervoor open staat.</div><div data-l="ComfortClick">BeTechSmart, jouw aanspreekpunt.</div></div><div class="cmp-row"><div class="cmp-k">Aanpassen en uitbreiden</div><div data-l="Home Assistant">Zeer flexibel en onbeperkt, ideaal voor wie graag zelf sleutelt en eigen koppelingen wil.</div><div data-l="ComfortClick">Wij passen aan en breiden uit op aanvraag. Minder vrij voor doe-het-zelvers, wel zonder gedoe.</div></div>
+    </div>
+    <div class="cmp-pick">
+      <div><b>Kies Home Assistant als…</b>je graag zelf bouwt, bijwerkt en problemen oplost, en je veel eigen koppelingen wilt.</div>
+      <div><b>Kies ComfortClick als…</b>je een afgewerkte, geteste woning wilt waar je niets aan hoeft te doen, met één aanspreekpunt voor opzet, updates en herstel.</div>
     </div>
   </div>
 </section>
