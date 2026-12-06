@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ComfortClick bOS — BeTechSmart | Info & handleidingen</title>
-<meta name="description" content="ComfortClick bOS: de slimme motor achter je KNX-installatie. Alle info en handleidingen, van eerste opstart tot temperatuurzones en buitenverlichting.">
+<title>ComfortClick bOS — BeTechSmart | Info & rondleiding</title>
+<meta name="description" content="ComfortClick bOS: de slimme motor achter je KNX-installatie. Alle info en een rondleiding door de echte schermen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -56,23 +56,28 @@ section{padding:70px 0}
 .why p{font-size:14px;color:var(--muted)}
 @media (max-width:760px){.why-grid{grid-template-columns:1fr}}
 
-/* handleidingen */
+/* rondleiding */
 .manuals{background:var(--card);border-top:1px solid var(--line)}
-details{background:var(--bg);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
-summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:center;padding:18px 22px;font-family:'Sora',sans-serif;font-weight:700;font-size:16.5px}
-summary::-webkit-details-marker{display:none}
-summary .qn{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--orange);font-weight:400;flex:none}
-summary .plus{margin-left:auto;color:var(--orange);font-weight:400;font-size:22px;transition:transform .2s ease;flex:none}
-details[open] .plus{transform:rotate(45deg)}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;padding:0 22px 22px}
-.gal img{width:100%;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:zoom-in;transition:transform .12s ease}
-.gal img:hover{transform:scale(1.02)}
-.gal-note{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--muted);padding:0 22px 20px}
-
-/* lightbox */
-.lb{display:none;position:fixed;inset:0;background:rgba(20,24,32,.85);z-index:90;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
-.lb.open{display:flex}
-.lb img{max-width:min(920px,94vw);max-height:90vh;border-radius:12px;background:#fff}
+.tour{display:grid;grid-template-columns:1.5fr 1fr;gap:34px;align-items:center}
+@media (max-width:820px){.tour{grid-template-columns:1fr}}
+.screen{position:relative;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 24px 60px -34px rgba(20,24,32,.55);aspect-ratio:1400/878}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
+.screen img.on{opacity:1}
+.tcap .step-n{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;color:var(--orange-deep);text-transform:uppercase;margin-bottom:10px}
+.tcap h3{font-size:24px;font-weight:800;margin-bottom:10px}
+.tcap p{color:var(--muted);font-size:16.5px;margin-bottom:12px}
+.tcap ul{list-style:none;margin:0 0 18px}
+.tcap li{position:relative;padding-left:22px;margin-bottom:8px;font-size:15.5px}
+.tcap li::before{content:"";position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--orange)}
+.arrows{display:flex;gap:10px;align-items:center}
+.arr{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:20px;cursor:pointer;color:var(--ink);transition:all .15s}
+.arr:hover{border-color:var(--orange);color:var(--orange-deep)}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.thumb{padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em;cursor:pointer;color:var(--muted);transition:all .15s}
+.thumb:hover{border-color:var(--orange);color:var(--ink)}
+.thumb.sel{background:var(--orange);border-color:var(--orange);color:#fff}
+.soon{margin-top:44px;background:var(--orange-soft);border-radius:14px;padding:22px 26px;font-size:15.5px}
+.soon b{font-family:'Sora',sans-serif}
 
 footer{background:var(--dark);color:#8E96A8;padding:34px 0;font-size:13.5px}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;max-width:1240px;margin:0 auto;padding:0 24px}
@@ -102,7 +107,7 @@ footer a:hover{color:#fff}
       <p class="eyebrow">ComfortClick bOS</p>
       <h1>De slimme motor achter uw KNX-installatie.</h1>
       <p>U heeft gekozen voor KNX — het meest betrouwbare systeem voor gebouwautomatisering. Maar waarom stoppen bij standaardfunctionaliteit? Met ComfortClick bOS tilt u uw installatie naar een hoger niveau: visueel, functioneel én geïntegreerd.</p>
-      <a href="#handleidingen" class="btn btn-primary">Bekijk de handleidingen ↓</a>
+      <a href="#rondleiding" class="btn btn-primary">Bekijk de rondleiding ↓</a>
     </div>
     <img src="https://static.wixstatic.com/media/2e9bab_4db78a042d3b44588948244a88de764f~mv2.jpg" alt="ComfortClick Jigsaw en Jigsaw Pro KNX-server">
   </div>
@@ -122,63 +127,25 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<section id="handleidingen" class="manuals">
+<section id="rondleiding" class="manuals">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Handleidingen</p>
-      <h2>ComfortClick bOS — zo werkt elke functie.</h2>
-      <p>Klik een onderwerp open en blader door de stappen. Klik op een afbeelding om ze groot te bekijken. Staat je vraag er niet tussen? <a href="index.html#contact" style="color:var(--orange-deep)">Contacteer ons</a> — we helpen je graag verder.</p>
+      <p class="eyebrow">Rondleiding</p>
+      <h2>Zo ziet ComfortClick er bij ons thuis uit.</h2>
+      <p>Echte schermen uit onze eigen woning. Blader met de pijltjes door de functies, of kies er rechtstreeks een. Heb je een vraag? <a href="index.html#contact" style="color:var(--orange-deep)">Contacteer ons</a>, we helpen je graag verder.</p>
     </div>
-
-    <details open>
-      <summary><span class="qn">01</span>Begin met ComfortClick<span class="plus">+</span></summary>
-      <div class="gal">
-        <img loading="lazy" src="https://static.wixstatic.com/media/2e9bab_6d4f55d64cf5445883bc05fef3dff70f~mv2.png" alt="Begin met ComfortClick — stap 1">
-        <img loading="lazy" src="https://static.wixstatic.com/media/2e9bab_093db483b3bc4813b7ad9e59114b685b~mv2.png" alt="Begin met ComfortClick — stap 2">
-        <img loading="lazy" src="https://static.wixstatic.com/media/2e9bab_478dc64f3a3f4d8f8ba1106c3bb17385~mv2.png" alt="Begin met ComfortClick — stap 3">
+    <div class="tour">
+      <div class="screen" id="screen"><img src="img/app/verlichting.jpg" alt="Verlichting en scènes in ComfortClick" ><img src="img/app/airco.jpg" alt="Airco per kamer in ComfortClick" loading="lazy" ><img src="img/app/warmtepomp.jpg" alt="Warmtepomp en vloerverwarming in ComfortClick" loading="lazy" ><img src="img/app/zwembad.jpg" alt="Zwembad in ComfortClick" loading="lazy" ><img src="img/app/muziek.jpg" alt="Muziek per zone in ComfortClick" loading="lazy" ><img src="img/app/energie.jpg" alt="Energie in realtime in ComfortClick" loading="lazy" ><img src="img/app/maandpiek.jpg" alt="Maandpiek onder controle in ComfortClick" loading="lazy" ></div>
+      <div class="tcap" id="tcap">
+        <p class="step-n"></p>
+        <h3></h3>
+        <p class="lead"></p>
+        <ul></ul>
+        <div class="arrows"><button class="arr" id="prev" type="button" aria-label="Vorige">←</button><button class="arr" id="next" type="button" aria-label="Volgende">→</button></div>
       </div>
-      <p class="gal-note">Meer stappen van deze handleiding worden binnenkort toegevoegd.</p>
-    </details>
-
-    <details>
-      <summary><span class="qn">02</span>Instellingen van de temperaturen per zone of kamer<span class="plus">+</span></summary>
-      <div class="gal">
-        <img loading="lazy" src="https://static.wixstatic.com/media/2e9bab_455a890d1ce24a9281302c18b96a28e1~mv2.png" alt="Temperatuur per zone — stap 1">
-        <img loading="lazy" src="https://static.wixstatic.com/media/2e9bab_a40d80e7b5014d7abc52a0b801593011~mv2.png" alt="Temperatuur per zone — stap 2">
-        <img loading="lazy" src="https://static.wixstatic.com/media/2e9bab_096469ba9e44412da9ac8532098ecf3f~mv2.png" alt="Temperatuur per zone — stap 3">
-      </div>
-      <p class="gal-note">Meer stappen van deze handleiding worden binnenkort toegevoegd.</p>
-    </details>
-
-    <details>
-      <summary><span class="qn">03</span>Buitenverlichting<span class="plus">+</span></summary>
-      <div class="gal">
-        <img loading="lazy" src="https://static.wixstatic.com/media/2e9bab_bc71af71d7844d2082dbeb75f7ddc542~mv2.png" alt="Buitenverlichting — stap 1">
-        <img loading="lazy" src="https://static.wixstatic.com/media/2e9bab_cafa587fc8d84d41a2d1dc00eb8cbdcd~mv2.png" alt="Buitenverlichting — stap 2">
-        <img loading="lazy" src="https://static.wixstatic.com/media/2e9bab_fd6a1df370c641b9a526c10a6eaff8bd~mv2.png" alt="Buitenverlichting — stap 3">
-      </div>
-      <p class="gal-note">Meer stappen van deze handleiding worden binnenkort toegevoegd.</p>
-    </details>
-
-    <details>
-      <summary><span class="qn">04</span>Presentia of Eyezen<span class="plus">+</span></summary>
-      <div class="gal">
-        <img loading="lazy" src="https://static.wixstatic.com/media/2e9bab_b177de80c7f447f696e0ae9f5b06fa73~mv2.png" alt="Presentia of Eyezen — stap 1">
-        <img loading="lazy" src="https://static.wixstatic.com/media/2e9bab_235de12e70134ffe86880a814432f896~mv2.png" alt="Presentia of Eyezen — stap 2">
-        <img loading="lazy" src="https://static.wixstatic.com/media/2e9bab_c369d2c49fa141b19abe9865341e6e8c~mv2.png" alt="Presentia of Eyezen — stap 3">
-      </div>
-      <p class="gal-note">Meer stappen van deze handleiding worden binnenkort toegevoegd.</p>
-    </details>
-
-    <details>
-      <summary><span class="qn">05</span>Waarom ComfortClick — in beeld<span class="plus">+</span></summary>
-      <div class="gal">
-        <img loading="lazy" src="https://static.wixstatic.com/media/2e9bab_1880de1ed67e46a6a976b955abc3f11a~mv2.png" alt="Waarom ComfortClick — beeld 1">
-        <img loading="lazy" src="https://static.wixstatic.com/media/2e9bab_c22abdb9d1f5473cb082adfc25b12eb5~mv2.png" alt="Waarom ComfortClick — beeld 2">
-        <img loading="lazy" src="https://static.wixstatic.com/media/2e9bab_a4548e247c6a4d49a2591c0df90504f0~mv2.png" alt="Waarom ComfortClick — beeld 3">
-      </div>
-    </details>
-
+    </div>
+    <div class="thumbs" id="thumbs"><button class="thumb" type="button">Verlichting &amp; scènes</button><button class="thumb" type="button">Airco per kamer</button><button class="thumb" type="button">Warmtepomp &amp; vloerverwarming</button><button class="thumb" type="button">Zwembad</button><button class="thumb" type="button">Muziek per zone</button><button class="thumb" type="button">Energie in realtime</button><button class="thumb" type="button">Maandpiek onder controle</button></div>
+    <p class="soon"><b>Binnenkort:</b> stap-voor-stap handleidingen per functie, zoals temperaturen per zone, buitenverlichting en aanwezigheidsdetectie. We bouwen ze opnieuw op voor de huidige versie van ComfortClick.</p>
     <div style="text-align:center;margin-top:34px">
       <a href="index.html#contact" class="btn btn-primary">Vraag advies over ComfortClick</a>
     </div>
@@ -186,24 +153,36 @@ footer a:hover{color:#fff}
 </section>
 </main>
 
-<div class="lb" id="lb"><img id="lb-img" src="" alt=""></div>
-
 <footer>
   <div class="foot">
-    <span>© 2026 BeTechSmart — Klinkaardstraat 210, Unit C001, 2950 Kapellen</span>
-    <span><a href="mailto:info@betechsmart.be">info@betechsmart.be</a> · <a href="tel:+3233149068">+32 3 314 90 68</a></span>
+    <span>© 2026 BeTechSmart — Sparrendreef 10, 2920 Kalmthout</span>
+    <span><a href="mailto:info@betechsmart.be">info@betechsmart.be</a> · <a href="tel:+32475353105">+32 475 35 31 05</a></span>
     <span><a href="privacy.html">Privacybeleid</a> · <a href="voorwaarden.html">Voorwaarden</a> · <a href="levering-klachten.html">Levering &amp; Klachten</a></span>
   </div>
 </footer>
 
 <script>
-// lightbox: klik op een handleiding-afbeelding om groot te bekijken
-const lb=document.getElementById('lb'), lbImg=document.getElementById('lb-img');
-document.querySelectorAll('.gal img').forEach(img=>{
-  img.onclick=()=>{lbImg.src=img.src;lb.classList.add('open');};
-});
-lb.onclick=()=>lb.classList.remove('open');
-document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+(function(){
+  const DATA=[["Verlichting &amp; scènes", "Eén tik en je hele woning staat in de juiste stand.", ["Kies een scène, zoals Evening, Cosy of ALLES uit.", "Dim of schakel lampen, ledstrips en stopcontacten per kamer.", "Elke kamer heeft zijn eigen tegel, zo vind je alles meteen."]], ["Airco per kamer", "Alle airco's in huis, op één scherm.", ["Zet een airco aan of uit en stel de temperatuur in.", "Kies de modus en de ventilatorstand.", "Zie in één oogopslag de status van de filters."]], ["Warmtepomp &amp; vloerverwarming", "Warm water en verwarming onder controle, ook onderweg.", ["Bekijk de temperaturen en de status van je warmtepomp.", "Pas de instelwaarden aan.", "Werkt ook vanop afstand via je telefoon."]], ["Zwembad", "Je zwembad bedienen zonder naar de technische ruimte te lopen.", ["Zie de temperatuur van het zwembad en de buffertank.", "Schakel filtering, jetpomp en verlichting.", "Stel schema's in, zodat alles vanzelf draait."]], ["Muziek per zone", "Elke zone zijn eigen muziek.", ["Volume, mute, vorige, volgende en pauze per zone.", "Bijvoorbeeld keuken, terras en badkamer apart.", "Rechtstreeks vanuit dezelfde app als je verlichting."]], ["Energie in realtime", "Zie wat je woning écht verbruikt.", ["Live verbruik en teruglevering.", "Grafieken per dag.", "Zo ontdek je wat energie kost en wat je kan besparen."]], ["Maandpiek onder controle", "Het capaciteitstarief in beeld.", ["Kwartiervermogen, maandpiek en kost.", "De warmtepomp pauzeert automatisch boven je ingestelde grens.", "Zo vermijd je dure pieken zonder erbij na te denken."]]];
+  const imgs=[...document.querySelectorAll('#screen img')];
+  const thumbs=[...document.querySelectorAll('#thumbs .thumb')];
+  const cap=document.getElementById('tcap');
+  let cur=0;
+  function show(n){
+    imgs[cur].classList.remove('on');thumbs[cur].classList.remove('sel');
+    cur=(n+DATA.length)%DATA.length;
+    imgs[cur].classList.add('on');thumbs[cur].classList.add('sel');
+    cap.querySelector('.step-n').textContent='Functie '+(cur+1)+' van '+DATA.length;
+    cap.querySelector('h3').innerHTML=DATA[cur][0];
+    cap.querySelector('.lead').innerHTML=DATA[cur][1];
+    cap.querySelector('ul').innerHTML=DATA[cur][2].map(t=>'<li>'+t+'</li>').join('');
+  }
+  document.getElementById('prev').onclick=()=>show(cur-1);
+  document.getElementById('next').onclick=()=>show(cur+1);
+  thumbs.forEach((t,n)=>t.onclick=()=>show(n));
+  document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+  show(0);
+})();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
