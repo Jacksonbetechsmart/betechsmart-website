@@ -336,6 +336,31 @@ footer .online{color:var(--orange)}
   </div>
 </div>
 
+<!-- ================= BILT ANTWERPEN ================= -->
+<section id="bilt" style="padding:40px 0 0">
+  <div class="wrap" style="max-width:880px">
+    <div style="border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 24px 60px -40px rgba(35,42,61,.5)">
+      <img src="img/bilt-banner.jpg" alt="BILT Antwerpen, 16 tot 24 januari 2027, Antwerp Expo" style="width:100%;display:block" loading="lazy">
+      <div style="padding:26px 28px 30px;display:flex;gap:22px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+        <div style="flex:1;min-width:240px">
+          <p class="eyebrow" style="margin-bottom:8px">Ontmoet ons op de beurs</p>
+          <h2 style="font-size:clamp(22px,3vw,30px);font-weight:800;margin-bottom:8px">Kom ons bezoeken op BILT Antwerpen.</h2>
+          <p style="color:var(--muted);font-size:16px;margin:0">16–24 januari 2027 · Antwerp Expo · <b style="color:var(--ink)">Stand 4413</b>. Ontdek KNX live en bespreek je project met ons. Plan je bezoek vooraf, dan nemen we er de tijd voor.</p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="#contact" class="btn btn-primary" id="bilt-afspraak">Plan een afspraak op de beurs →</a>
+          <a href="https://invt.io/1exbzq3abdl" class="btn btn-ghost" target="_blank" rel="noopener">Registreer gratis →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+document.getElementById('bilt-afspraak').addEventListener('click',function(){
+  var o=document.getElementById('f-onderwerp'); if(o) o.value='Afspraak op BILT';
+});
+</script>
+
 <!-- ================= PLANNER + NIEUW VAN ZENNIO ================= -->
 <section id="planner" style="padding-bottom:40px">
   <div class="wrap" style="max-width:880px">
@@ -708,6 +733,7 @@ footer .online{color:var(--orange)}
         <label>Ik wil<select name="onderwerp" id="f-onderwerp">
           <option>Offerte aanvragen</option>
           <option>Demowoning bezoeken</option>
+          <option>Afspraak op BILT</option>
           <option>Mijn plan doorsturen</option>
           <option>Productadvies</option>
         </select></label>
